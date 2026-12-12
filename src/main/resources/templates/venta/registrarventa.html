@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Registrar venta')}"></head>
+<body class="app-body">
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="container app-main">
+  <div class="page-head">
+    <div>
+      <h1 class="page-title">Registrar venta</h1>
+    </div>
+    <div class="page-actions">
+      <a th:href="@{/venta/listar}" class="btn btn-outline-dark"><i class="bi bi-arrow-left"></i> Regresar</a>
+    </div>
+  </div>
+
+  <form class="row g-4" th:action="@{/venta/listar}" method="get" id="formVenta">
+    <div class="col-12">
+      <section class="form-card h-100">
+        <div class="form-card-head">
+          <span class="form-icon"><i class="bi bi-person-check"></i></span>
+          <div>
+            <h2 class="card-title-sm">Datos del cliente y del pedido</h2>
+            <p class="card-sub-sm">Los campos marcados con * son obligatorios.</p>
+          </div>
+        </div>
+        <div class="row g-3 form-card-body">
+          <div class="col-md-7">
+            <label for="cboCliente" class="form-label">Cliente *</label>
+            <select class="form-select" id="cboCliente" name="cliente" required>
+              <option value="">Seleccione un cliente</option>
+              <option value="1" selected>Lucía Fernández · DNI 45879612</option>
+              <option value="2">Restaurante El Buen Sabor SAC · RUC 20554433221</option>
+              <option value="3">Jorge Salazar · DNI 41236578</option>
+              <option value="4">Andrea Paredes · DNI 78945612</option>
+              <option value="5">María Quispe · DNI 45678912</option>
+              <option value="6">Carlos Mendoza · DNI 12345678</option>
+            </select>
+            <div class="invalid-feedback">Selecciona el cliente.</div>
+          </div>
+          <div class="col-md-5">
+            <label for="cboComprobante" class="form-label">Comprobante *</label>
+            <select class="form-select" id="cboComprobante" name="tipoComprobante" required>
+              <option value="1" selected>Boleta electrónica</option>
+              <option value="2">Factura electrónica</option>
+              <option value="3">Nota de venta</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label for="txtFecha" class="form-label">Fecha y hora *</label>
+            <input type="datetime-local" class="form-control" id="txtFecha" name="fecha" value="2026-12-11T12:40" required>
+          </div>
+          <div class="col-md-4">
+            <label for="cboCanal" class="form-label">Canal de venta *</label>
+            <select class="form-select" id="cboCanal" name="canal" required>
+              <option value="1" selected>WhatsApp</option>
+              <option value="2">Rappi</option>
+              <option value="3">Venta directa</option>
+              <option value="4">Teléfono</option>
+              <option value="5">Página web</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label for="cboPago" class="form-label">Forma de pago *</label>
+            <select class="form-select" id="cboPago" name="formaPago" required>
+              <option value="1">Yape</option>
+              <option value="2">Plin</option>
+              <option value="3" selected>Efectivo</option>
+              <option value="4">Transferencia bancaria</option>
+              <option value="5">Contra entrega</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label for="cboEmpleado" class="form-label">Registrado por *</label>
+            <select class="form-select" id="cboEmpleado" name="empleado" required>
+              <option value="1">Ana Torres · Administrador</option>
+              <option value="2" selected>Luis Ramírez · Vendedor</option>
+              <option value="3">Carlos Vega · Almacén</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label for="cboDistrito" class="form-label">Distrito de entrega *</label>
+            <select class="form-select" id="cboDistrito" name="distrito" required>
+              <option value="1" selected>Miraflores</option>
+              <option value="2">Surco</option>
+              <option value="3">Barranco</option>
+              <option value="4">San Isidro</option>
+              <option value="5">La Molina</option>
+              <option value="6">Callao</option>
+              <option value="7">Ate</option>
+              <option value="8">Jesús María</option>
+            </select>
+          </div>
+          <div class="col-md-8">
+            <label for="txtDireccion" class="form-label">Dirección de entrega *</label>
+            <input type="text" class="form-control" id="txtDireccion" name="direccion"
+              value="Av. Larco 456, dpto 302" placeholder="Av. / Calle y número" required>
+            <div class="invalid-feedback">Ingresa la dirección de entrega.</div>
+          </div>
+          <div class="col-md-4">
+            <label for="txtReferencia" class="form-label">Referencia</label>
+            <input type="text" class="form-control" id="txtReferencia" name="referencia"
+              value="Frente al Parque Kennedy" placeholder="Frente al parque">
+          </div>
+          <div class="col-md-6">
+            <label for="txtTelefono" class="form-label">Teléfono de contacto *</label>
+            <input type="text" class="form-control" id="txtTelefono" name="telefono"
+              value="987 112 233" placeholder="987 112 233" required>
+            <div class="invalid-feedback">Ingresa el teléfono.</div>
+          </div>
+          <div class="col-md-6">
+            <label for="txtObs" class="form-label">Observación</label>
+            <input type="text" class="form-control" id="txtObs" name="observacion"
+              placeholder="Ej. Entregar después de las 7 p. m.">
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="col-12">
+      <section class="table-card">
+        <div class="table-card-head">
+          <div>
+            <h2 class="card-title-sm">Productos del pedido</h2>
+            <p class="card-sub-sm">Los campos marcados con * son obligatorios.</p>
+          </div>
+          <button type="button" class="btn btn-sm btn-wine" onclick="agregarFila()">
+            <i class="bi bi-plus-lg"></i> Agregar producto
+          </button>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0" id="tablaDetalle">
+            <thead>
+              <tr>
+                <th scope="col" style="min-width:260px">Producto</th>
+                <th scope="col" class="text-end" style="width:140px">Precio (S/)</th>
+                <th scope="col" class="text-center" style="width:150px">Cantidad</th>
+                <th scope="col" class="text-end" style="width:130px">Subtotal</th>
+                <th scope="col" class="text-end" style="width:70px"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <select class="form-select form-select-sm producto" name="detalles[0].producto.codigo" onchange="actualizarProducto(this)">
+                    <option value="">Seleccione un producto</option>
+                    <option value="1" data-precio="48.90" data-stock="24" selected>Vino Reserva Malbec · 750 ml</option>
+                    <option value="2" data-precio="62.00" data-stock="8">Pisco Quebranta · 700 ml</option>
+                    <option value="3" data-precio="54.50" data-stock="15">Ron Añejo 7 Años · 750 ml</option>
+                    <option value="4" data-precio="72.00" data-stock="4">Whisky Etiqueta Roja · 700 ml</option>
+                    <option value="5" data-precio="79.90" data-stock="12">Gin London Dry · 700 ml</option>
+                    <option value="6" data-precio="12.50" data-stock="6">Cerveza Artesanal IPA · 330 ml</option>
+                    <option value="7" data-precio="2.50" data-stock="120">Agua San Mateo 625 ml</option>
+                    <option value="8" data-precio="2.40" data-stock="48">Soda Schweppes 1.5 L</option>
+                    <option value="9" data-precio="12.00" data-stock="36">Pack de agua 15 L</option>
+                  </select>
+                  <div class="small text-muted mt-1 stock-hint">Stock disponible: 24 und.</div>
+                </td>
+                <td><input type="number" step="0.01" min="0" class="form-control form-control-sm text-end precio" name="detalles[0].precio" value="48.90"></td>
+                <td>
+                  <input type="number" min="1" class="form-control form-control-sm text-center cantidad" name="detalles[0].cantidad" value="1">
+                  <div class="small text-danger stock-error"></div>
+                </td>
+                <td class="text-end fw-semibold subtotal">S/ 48.90</td>
+                <td class="text-end">
+                  <button type="button" class="btn btn-sm btn-outline-danger" onclick="eliminarFila(this)">
+                    <i class="bi bi-trash"></i>
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <select class="form-select form-select-sm producto" name="detalles[1].producto.codigo" onchange="actualizarProducto(this)">
+                    <option value="">Seleccione un producto</option>
+                    <option value="1" data-precio="48.90" data-stock="24">Vino Reserva Malbec · 750 ml</option>
+                    <option value="2" data-precio="62.00" data-stock="8">Pisco Quebranta · 700 ml</option>
+                    <option value="3" data-precio="54.50" data-stock="15">Ron Añejo 7 Años · 750 ml</option>
+                    <option value="4" data-precio="72.00" data-stock="4">Whisky Etiqueta Roja · 700 ml</option>
+                    <option value="5" data-precio="79.90" data-stock="12">Gin London Dry · 700 ml</option>
+                    <option value="6" data-precio="12.50" data-stock="6" selected>Cerveza Artesanal IPA · 330 ml</option>
+                    <option value="7" data-precio="2.50" data-stock="120">Agua San Mateo 625 ml</option>
+                    <option value="8" data-precio="2.40" data-stock="48">Soda Schweppes 1.5 L</option>
+                    <option value="9" data-precio="12.00" data-stock="36">Pack de agua 15 L</option>
+                  </select>
+                  <div class="small text-muted mt-1 stock-hint">Stock disponible: 6 und.</div>
+                </td>
+                <td><input type="number" step="0.01" min="0" class="form-control form-control-sm text-end precio" name="detalles[1].precio" value="12.50"></td>
+                <td>
+                  <input type="number" min="1" class="form-control form-control-sm text-center cantidad" name="detalles[1].cantidad" value="1">
+                  <div class="small text-danger stock-error"></div>
+                </td>
+                <td class="text-end fw-semibold subtotal">S/ 12.50</td>
+                <td class="text-end">
+                  <button type="button" class="btn btn-sm btn-outline-danger" onclick="eliminarFila(this)">
+                    <i class="bi bi-trash"></i>
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <select class="form-select form-select-sm producto" name="detalles[2].producto.codigo" onchange="actualizarProducto(this)">
+                    <option value="">Seleccione un producto</option>
+                    <option value="1" data-precio="48.90" data-stock="24">Vino Reserva Malbec · 750 ml</option>
+                    <option value="2" data-precio="62.00" data-stock="8">Pisco Quebranta · 700 ml</option>
+                    <option value="3" data-precio="54.50" data-stock="15">Ron Añejo 7 Años · 750 ml</option>
+                    <option value="4" data-precio="72.00" data-stock="4">Whisky Etiqueta Roja · 700 ml</option>
+                    <option value="5" data-precio="79.90" data-stock="12">Gin London Dry · 700 ml</option>
+                    <option value="6" data-precio="12.50" data-stock="6">Cerveza Artesanal IPA · 330 ml</option>
+                    <option value="7" data-precio="2.50" data-stock="120" selected>Agua San Mateo 625 ml</option>
+                    <option value="8" data-precio="2.40" data-stock="48">Soda Schweppes 1.5 L</option>
+                    <option value="9" data-precio="12.00" data-stock="36">Pack de agua 15 L</option>
+                  </select>
+                  <div class="small text-muted mt-1 stock-hint">Stock disponible: 120 und.</div>
+                </td>
+                <td><input type="number" step="0.01" min="0" class="form-control form-control-sm text-end precio" name="detalles[2].precio" value="2.50"></td>
+                <td>
+                  <input type="number" min="1" class="form-control form-control-sm text-center cantidad" name="detalles[2].cantidad" value="2">
+                  <div class="small text-danger stock-error"></div>
+                </td>
+                <td class="text-end fw-semibold subtotal">S/ 5.00</td>
+                <td class="text-end">
+                  <button type="button" class="btn btn-sm btn-outline-danger" onclick="eliminarFila(this)">
+                    <i class="bi bi-trash"></i>
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <select class="form-select form-select-sm producto" name="detalles[3].producto.codigo" onchange="actualizarProducto(this)">
+                    <option value="">Seleccione un producto</option>
+                    <option value="1" data-precio="48.90" data-stock="24">Vino Reserva Malbec · 750 ml</option>
+                    <option value="2" data-precio="62.00" data-stock="8">Pisco Quebranta · 700 ml</option>
+                    <option value="3" data-precio="54.50" data-stock="15">Ron Añejo 7 Años · 750 ml</option>
+                    <option value="4" data-precio="72.00" data-stock="4">Whisky Etiqueta Roja · 700 ml</option>
+                    <option value="5" data-precio="79.90" data-stock="12">Gin London Dry · 700 ml</option>
+                    <option value="6" data-precio="12.50" data-stock="6">Cerveza Artesanal IPA · 330 ml</option>
+                    <option value="7" data-precio="2.50" data-stock="120">Agua San Mateo 625 ml</option>
+                    <option value="8" data-precio="2.40" data-stock="48" selected>Soda Schweppes 1.5 L</option>
+                    <option value="9" data-precio="12.00" data-stock="36">Pack de agua 15 L</option>
+                  </select>
+                  <div class="small text-muted mt-1 stock-hint">Stock disponible: 48 und.</div>
+                </td>
+                <td><input type="number" step="0.01" min="0" class="form-control form-control-sm text-end precio" name="detalles[3].precio" value="2.40"></td>
+                <td>
+                  <input type="number" min="1" class="form-control form-control-sm text-center cantidad" name="detalles[3].cantidad" value="1">
+                  <div class="small text-danger stock-error"></div>
+                </td>
+                <td class="text-end fw-semibold subtotal">S/ 2.40</td>
+                <td class="text-end">
+                  <button type="button" class="btn btn-sm btn-outline-danger" onclick="eliminarFila(this)">
+                    <i class="bi bi-trash"></i>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-card-foot">
+          <div class="small text-muted">
+            <i class="bi bi-info-circle"></i> IGV incluido al 18%. El stock se descuenta al confirmar.
+          </div>
+          <div class="d-flex flex-column gap-1" style="min-width:260px">
+            <div class="d-flex justify-content-between"><span class="text-muted">Subtotal</span><strong id="lblSubtotal2">S/ 68.80</strong></div>
+            <div class="d-flex justify-content-between"><span class="text-muted">IGV (18%)</span><strong id="lblIgv2">S/ 12.38</strong></div>
+            <div class="d-flex justify-content-between border-top pt-1"><span class="fw-semibold">Total</span><strong class="fs-5" style="color:#7c2340" id="lblTotal2">S/ 81.18</strong></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="col-12 d-flex flex-wrap justify-content-end gap-2">
+      <a th:href="@{/venta/listar}" class="btn btn-outline-secondary">Cancelar</a>
+      <button type="submit" class="btn btn-wine" id="btnRegistrarVenta">
+        <i class="bi bi-check2-circle"></i> Confirmar venta
+      </button>
+    </div>
+  </form>
+</main>
+
+<template id="filaProducto">
+  <tr>
+    <td>
+      <select class="form-select form-select-sm producto" name="detalles[__i__].producto.codigo" onchange="actualizarProducto(this)">
+        <option value="">Seleccione un producto</option>
+        <option value="1" data-precio="48.90" data-stock="24">Vino Reserva Malbec · 750 ml</option>
+        <option value="2" data-precio="62.00" data-stock="8">Pisco Quebranta · 700 ml</option>
+        <option value="3" data-precio="54.50" data-stock="15">Ron Añejo 7 Años · 750 ml</option>
+        <option value="4" data-precio="72.00" data-stock="4">Whisky Etiqueta Roja · 700 ml</option>
+        <option value="5" data-precio="79.90" data-stock="12">Gin London Dry · 700 ml</option>
+        <option value="6" data-precio="12.50" data-stock="6">Cerveza Artesanal IPA · 330 ml</option>
+        <option value="7" data-precio="2.50" data-stock="120">Agua San Mateo 625 ml</option>
+        <option value="8" data-precio="2.40" data-stock="48">Soda Schweppes 1.5 L</option>
+        <option value="9" data-precio="12.00" data-stock="36">Pack de agua 15 L</option>
+      </select>
+      <div class="small text-muted mt-1 stock-hint"></div>
+    </td>
+    <td><input type="number" step="0.01" min="0" class="form-control form-control-sm text-end precio" name="detalles[__i__].precio" value="0.00"></td>
+    <td>
+      <input type="number" min="1" class="form-control form-control-sm text-center cantidad" name="detalles[__i__].cantidad" value="1">
+      <div class="small text-danger stock-error"></div>
+    </td>
+    <td class="text-end fw-semibold subtotal">S/ 0.00</td>
+    <td class="text-end">
+      <button type="button" class="btn btn-sm btn-outline-danger" onclick="eliminarFila(this)">
+        <i class="bi bi-trash"></i>
+      </button>
+    </td>
+  </tr>
+</template>
+
+<script>
+  let siguienteIndex = 4;
+  const formatoMoneda = new Intl.NumberFormat('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  function actualizarProducto(select) {
+    const fila = select.closest('tr');
+    const opcion = select.selectedOptions[0];
+    const precio = opcion ? opcion.dataset.precio : '';
+    const stock = opcion ? opcion.dataset.stock : '';
+    if (precio) fila.querySelector('.precio').value = precio;
+    const hint = fila.querySelector('.stock-hint');
+    if (hint) hint.textContent = stock ? 'Stock disponible: ' + stock + ' und.' : '';
+    const cantidad = fila.querySelector('.cantidad');
+    if (stock) cantidad.max = stock;
+    validarFila(fila);
+    recalcular();
+  }
+
+  function validarFila(fila) {
+    const select = fila.querySelector('.producto');
+    const cantidadInput = fila.querySelector('.cantidad');
+    const stock = parseInt(select.selectedOptions[0]?.dataset.stock || '0', 10);
+    const cantidad = parseInt(cantidadInput.value || '0', 10);
+    let valido = true;
+    let mensaje = '';
+    if (!select.value) {
+      valido = false;
+      mensaje = 'Selecciona un producto.';
+    } else if (cantidad <= 0) {
+      valido = false;
+      mensaje = 'Ingresa una cantidad mayor a 0.';
+    } else if (cantidad > stock) {
+      valido = false;
+      mensaje = 'Solo hay ' + stock + ' unidades disponibles.';
+    }
+    cantidadInput.classList.toggle('is-invalid', !valido);
+    const error = fila.querySelector('.stock-error');
+    if (error) error.textContent = mensaje;
+    return valido;
+  }
+
+  function validarTodo() {
+    let todoValido = true;
+    document.querySelectorAll('#tablaDetalle tbody tr').forEach((fila) => {
+      if (!validarFila(fila)) todoValido = false;
+    });
+    document.getElementById('btnRegistrarVenta').disabled = !todoValido;
+    return todoValido;
+  }
+
+  function agregarFila() {
+    const plantilla = document.getElementById('filaProducto');
+    const clon = plantilla.content.cloneNode(true);
+    clon.querySelectorAll('[name]').forEach((el) => {
+      el.name = el.name.replace('__i__', siguienteIndex);
+    });
+    siguienteIndex += 1;
+    document.querySelector('#tablaDetalle tbody').appendChild(clon);
+    recalcular();
+    validarTodo();
+  }
+
+  function eliminarFila(boton) {
+    boton.closest('tr').remove();
+    recalcular();
+    validarTodo();
+  }
+
+  function recalcular() {
+    let subtotal = 0;
+    document.querySelectorAll('#tablaDetalle tbody tr').forEach((fila) => {
+      const precio = parseFloat(fila.querySelector('.precio').value) || 0;
+      const cantidad = parseFloat(fila.querySelector('.cantidad').value) || 0;
+      const linea = precio * cantidad;
+      fila.querySelector('.subtotal').textContent = 'S/ ' + formatoMoneda.format(linea);
+      subtotal += linea;
+    });
+    const igv = subtotal * 0.18;
+    const total = subtotal + igv;
+    document.getElementById('lblSubtotal2').textContent = 'S/ ' + formatoMoneda.format(subtotal);
+    document.getElementById('lblIgv2').textContent = 'S/ ' + formatoMoneda.format(igv);
+    document.getElementById('lblTotal2').textContent = 'S/ ' + formatoMoneda.format(total);
+  }
+
+  document.querySelector('#tablaDetalle').addEventListener('input', (evento) => {
+    if (evento.target.matches('.precio, .cantidad')) {
+      recalcular();
+      validarTodo();
+    }
+  });
+
+  document.getElementById('formVenta').addEventListener('submit', (evento) => {
+    if (!validarTodo()) {
+      evento.preventDefault();
+      alert('Revisa las cantidades: hay productos sin stock suficiente.');
+    }
+  });
+
+  recalcular();
+  validarTodo();
+</script>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

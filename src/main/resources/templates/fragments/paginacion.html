@@ -1,0 +1,27 @@
+<div th:fragment="paginacion(paginaactual, totalpaginas, totalregistros, ruta)"
+  xmlns:th="http://www.thymeleaf.org" class="pagination-wrap">
+  <p class="pagination-info mb-0">
+    <i class="bi bi-list-ol"></i>
+    Página <strong th:text="${paginaactual + 1}">1</strong> de <strong th:text="${totalpaginas}">1</strong>
+    <span class="text-muted">·</span> <strong th:text="${totalregistros}">0</strong> registros
+  </p>
+
+  <nav aria-label="Paginación" th:if="${totalpaginas > 1}">
+    <ul class="pagination pagination-sm mb-0">
+      <li class="page-item" th:classappend="${paginaactual == 0} ? 'disabled'">
+        <a class="page-link" th:href="@{${ruta}(pagina=${paginaactual - 1})}" aria-label="Anterior">
+          <i class="bi bi-chevron-left"></i>
+        </a>
+      </li>
+      <li class="page-item" th:each="i : ${#numbers.sequence(0, totalpaginas - 1)}"
+        th:classappend="${i == paginaactual} ? 'active'">
+        <a class="page-link" th:href="@{${ruta}(pagina=${i})}" th:text="${i + 1}">1</a>
+      </li>
+      <li class="page-item" th:classappend="${paginaactual == totalpaginas - 1} ? 'disabled'">
+        <a class="page-link" th:href="@{${ruta}(pagina=${paginaactual + 1})}" aria-label="Siguiente">
+          <i class="bi bi-chevron-right"></i>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</div>

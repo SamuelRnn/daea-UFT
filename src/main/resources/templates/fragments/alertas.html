@@ -1,0 +1,9 @@
+<div th:fragment="alertas" xmlns:th="http://www.thymeleaf.org">
+  <div th:if="${mensaje}" class="alert alert-dismissible fade show app-alert" role="alert"
+    th:classappend="${'alert-' + (tipoMensaje != null ? tipoMensaje : 'success')}">
+    <i class="bi"
+      th:classappend="${tipoMensaje == 'danger' ? 'bi-exclamation-octagon-fill' : (tipoMensaje == 'warning' ? 'bi-exclamation-triangle-fill' : 'bi-check-circle-fill')}"></i>
+    <span th:text="${mensaje}">Mensaje</span>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+  </div>
+</div>

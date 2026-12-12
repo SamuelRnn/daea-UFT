@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Detalle de venta')}"></head>
+<body class="app-body">
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="container app-main">
+  <div class="page-head">
+    <div>
+      <h1 class="page-title">Detalle de venta</h1>
+    </div>
+    <div class="page-actions">
+      <a th:href="@{/venta/listar}" class="btn btn-outline-dark"><i class="bi bi-arrow-left"></i> Regresar</a>
+      <button type="button" class="btn btn-wine" onclick="window.print()"><i class="bi bi-printer"></i> Imprimir</button>
+    </div>
+  </div>
+
+  <section class="table-card p-4" th:fragment="detalle">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+      <div>
+        <div class="fw-bold fs-5">B001-0000451</div>
+        <div class="small text-muted">11/12/2026 12:40</div>
+      </div>
+      <span class="badge rounded-pill text-bg-success">Venta activa</span>
+    </div>
+
+    <div class="row g-3 mb-3">
+      <div class="col-md-6">
+        <div class="p-3 rounded-3 h-100" style="background:#fdf8f3;border:1px solid #ecdfd7;">
+          <p class="mb-1 small text-muted text-uppercase fw-bold">Cliente</p>
+          <p class="mb-1 fw-semibold">Lucía Fernández</p>
+          <p class="mb-1 small text-muted">DNI 45879612 · 987 112 233</p>
+          <p class="mb-0 small text-muted">Av. Larco 456, dpto 302 · Miraflores</p>
+          <p class="mb-0 small text-muted">Referencia: frente al Parque Kennedy</p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="p-3 rounded-3 h-100" style="background:#fdf8f3;border:1px solid #ecdfd7;">
+          <p class="mb-1 small text-muted text-uppercase fw-bold">Datos del pedido</p>
+          <p class="mb-1 fw-semibold">WhatsApp · Efectivo</p>
+          <p class="mb-1 small text-muted">Boleta electrónica B001-0000451</p>
+          <p class="mb-0 small text-muted">Registrado por Luis Ramírez</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-sm table-hover align-middle">
+        <thead class="table-dark">
+          <tr>
+            <th scope="col">Producto</th>
+            <th scope="col" class="text-center">Cantidad</th>
+            <th scope="col" class="text-end">Precio</th>
+            <th scope="col" class="text-end">Subtotal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="fw-semibold">Vino Reserva Malbec</div>
+              <div class="small text-muted">750 ml · Botella</div>
+            </td>
+            <td class="text-center">1</td>
+            <td class="text-end">S/ 48.90</td>
+            <td class="text-end">S/ 48.90</td>
+          </tr>
+          <tr>
+            <td>
+              <div class="fw-semibold">Cerveza Artesanal IPA</div>
+              <div class="small text-muted">330 ml · Lata</div>
+            </td>
+            <td class="text-center">1</td>
+            <td class="text-end">S/ 12.50</td>
+            <td class="text-end">S/ 12.50</td>
+          </tr>
+          <tr>
+            <td>
+              <div class="fw-semibold">Agua San Mateo 625 ml</div>
+              <div class="small text-muted">625 ml · Botella</div>
+            </td>
+            <td class="text-center">2</td>
+            <td class="text-end">S/ 2.50</td>
+            <td class="text-end">S/ 5.00</td>
+          </tr>
+          <tr>
+            <td>
+              <div class="fw-semibold">Soda Schweppes 1.5 L</div>
+              <div class="small text-muted">1.5 L · Botella</div>
+            </td>
+            <td class="text-center">1</td>
+            <td class="text-end">S/ 2.40</td>
+            <td class="text-end">S/ 2.40</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mt-3">
+      <div class="small text-muted">
+        <i class="bi bi-truck"></i> Delivery por WhatsApp · zona Miraflores
+      </div>
+      <table class="table table-sm w-auto mb-0">
+        <tbody>
+          <tr>
+            <th scope="row" class="text-end pe-3">Subtotal:</th>
+            <td class="text-end">S/ 68.80</td>
+          </tr>
+          <tr>
+            <th scope="row" class="text-end pe-3">IGV (18%):</th>
+            <td class="text-end">S/ 12.38</td>
+          </tr>
+          <tr>
+            <th scope="row" class="text-end pe-3">Total:</th>
+            <td class="text-end fw-bold fs-5" style="color:#7c2340">S/ 81.18</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

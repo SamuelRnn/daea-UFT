@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Registrar marca')}"></head>
+<body class="app-body">
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="container app-main">
+  <div class="page-head">
+    <div>
+      <h1 class="page-title">Registrar marca</h1>
+    </div>
+    <div class="page-actions">
+      <a th:href="@{/marca/listar}" class="btn btn-outline-dark"><i class="bi bi-arrow-left"></i> Regresar</a>
+    </div>
+  </div>
+
+  <section class="form-card">
+    <div class="form-card-head">
+      <span class="form-icon"><i class="bi bi-award"></i></span>
+      <div>
+        <h2 class="card-title-sm">Datos de marca</h2>
+        <p class="card-sub-sm">Los campos marcados con * son obligatorios.</p>
+      </div>
+    </div>
+    <form class="row g-3" th:object="${marca}" th:action="@{/marca/registrar}" method="post">
+      <div class="col-md-8">
+        <label for="txtNom" class="form-label">Marca *</label>
+        <input type="text" class="form-control" id="txtNom" th:field="*{nombre}"
+          placeholder="Ej. Bodega Norton" required>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label d-block">Estado</label>
+        <div class="form-check form-switch form-check-card">
+          <input class="form-check-input" type="checkbox" id="chkEst" name="estado" value="true" checked>
+          <input type="hidden" name="_estado" value="on">
+          <label class="form-check-label" for="chkEst">Registro habilitado</label>
+        </div>
+      </div>
+      <div class="col-12 form-actions">
+        <button class="btn btn-wine" type="submit"><i class="bi bi-check2-circle"></i> Registrar</button>
+        <a th:href="@{/marca/listar}" class="btn btn-outline-secondary">Cancelar</a>
+      </div>
+    </form>
+  </section>
+</main>
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

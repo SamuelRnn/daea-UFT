@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Panel principal')}"></head>
+
+<body class="app-body">
+  <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+  <main class="container app-main">
+    <section class="menu-hero">
+      <div class="d-flex flex-wrap align-items-center justify-content-end gap-2">
+        <span class="hero-date"><i class="bi bi-calendar3 me-1"></i>Viernes 11 de diciembre de 2026</span>
+      </div>
+      <h1>Hola, Ana Torres</h1>
+      <p>Todo el movimiento de Un Finde Tranqui en un solo lugar: compras a proveedores, pedidos de
+        clientes, stock de bebidas y entregas por WhatsApp, Rappi o venta directa.</p>
+      <div class="hero-actions">
+        <a th:href="@{/venta/registro}" class="btn btn-gold"><i class="bi bi-cash-coin"></i> Registrar venta</a>
+        <a th:href="@{/compra/registro}" class="btn btn-light"><i class="bi bi-bag-plus"></i> Registrar compra</a>
+        <a th:href="@{/producto/listar}" class="btn btn-outline-light"><i class="bi bi-box-seam"></i> Ver productos</a>
+      </div>
+    </section>
+  </main>
+
+  <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Formas de pago')}"></head>
+<body class="app-body">
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="container app-main">
+  <div class="page-head">
+    <div>
+      <h1 class="page-title">Formas de pago</h1>
+    </div>
+    <div class="page-actions">
+      <a th:href="@{/formapago/registro}" class="btn btn-wine"><i class="bi bi-plus-lg"></i> Registrar</a>
+      <a th:href="@{/formapago/habilita}" class="btn btn-outline-secondary"><i class="bi bi-toggle-on"></i> Habilitar</a>
+      <a th:href="@{/menuprincipal}" class="btn btn-outline-dark"><i class="bi bi-grid"></i> Menú</a>
+    </div>
+  </div>
+
+  <section class="table-card">
+    <div class="table-card-head">
+      <div>
+        <h2 class="card-title-sm">Listado de formas de pago</h2>
+        <p class="card-sub-sm">Total de registros: <strong th:text="${totalregistros}">0</strong>
+          · mostrando <span th:text="${#lists.size(listaformapago)}">0</span></p>
+      </div>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th scope="col" style="width:90px">Código</th>
+            <th scope="col">Forma de pago</th>
+            <th scope="col" style="width:160px">Estado</th>
+            <th scope="col" class="text-end" style="width:260px">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="x : ${listaformapago}">
+            <td class="text-muted" th:text="${x.codigo}">1</td>
+            <td>
+              <span class="fw-semibold" th:text="${x.nombre}">Nombre</span>
+            </td>
+            <td>
+              <span th:if="${x.estado}" class="badge rounded-pill text-bg-success">Habilitado</span>
+              <span th:unless="${x.estado}" class="badge rounded-pill text-bg-secondary">Deshabilitado</span>
+            </td>
+            <td class="text-end">
+              <a class="btn btn-sm btn-outline-success" th:href="@{/formapago/actualiza/{id}(id=${x.codigo})}">
+                <i class="bi bi-pencil-square"></i> Editar
+              </a>
+              <a class="btn btn-sm btn-outline-danger" th:href="@{/formapago/eliminar/{id}(id=${x.codigo})}">
+                <i class="bi bi-slash-circle"></i> Deshabilitar
+              </a>
+            </td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(listaformapago)}">
+            <td colspan="4" class="text-center text-muted py-4">No hay registros para mostrar.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-card-foot">
+      <div th:replace="~{fragments/paginacion :: paginacion(${paginaactual}, ${totalpaginas}, ${totalregistros}, '/formapago/listar')}"></div>
+    </div>
+  </section>
+</main>
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

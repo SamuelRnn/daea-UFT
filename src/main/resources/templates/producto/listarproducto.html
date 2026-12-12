@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Productos')}"></head>
+<body class="app-body">
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="container app-main">
+  <div class="page-head">
+    <div>
+      <h1 class="page-title">Productos</h1>
+    </div>
+    <div class="page-actions">
+      <a th:href="@{/producto/registro}" class="btn btn-wine"><i class="bi bi-plus-lg"></i> Registrar</a>
+      <a th:href="@{/producto/habilita}" class="btn btn-outline-secondary"><i class="bi bi-toggle-on"></i> Habilitar</a>
+      <a th:href="@{/menuprincipal}" class="btn btn-outline-dark"><i class="bi bi-grid"></i> Menú</a>
+    </div>
+  </div>
+
+  <section class="table-card">
+    <div class="table-card-head">
+      <div>
+        <h2 class="card-title-sm">Listado de productos</h2>
+        <p class="card-sub-sm">Total de registros: <strong th:text="${totalregistros}">0</strong>
+          · mostrando <span th:text="${#lists.size(listaproducto)}">0</span></p>
+      </div>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th scope="col" style="width:90px">Código</th>
+            <th scope="col">Producto</th>
+            <th scope="col">Categoría / marca</th>
+            <th scope="col">Precio</th>
+            <th scope="col">Stock</th>
+            <th scope="col">Estado</th>
+            <th scope="col" class="text-end" style="width:190px">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="x : ${listaproducto}">
+            <td class="text-muted" th:text="${x.codigo}">1</td>
+            <td>
+              <div class="fw-semibold" th:text="${x.nombre}">Producto</div>
+              <div class="small text-muted" th:text="${x.capacidad + ' · ' + x.presentacion}">750 ml · Botella</div>
+            </td>
+            <td>
+              <div class="fw-semibold" th:text="${x.categoria?.nombre}">Categoría</div>
+              <div class="small text-muted" th:text="${x.marca?.nombre}">Marca</div>
+            </td>
+            <td class="fw-semibold" th:text="${'S/ ' + #numbers.formatDecimal(x.precio, 1, 2)}">S/ 0.00</td>
+            <td>
+              <span class="badge rounded-pill"
+                th:classappend="${x.stock != null and x.stockMinimo != null and x.stock <= x.stockMinimo} ? 'text-bg-warning' : 'text-bg-light'"
+                th:text="${x.stock + ' und.'}">0 und.</span>
+              <div class="small mt-1 text-muted" th:text="${'Mín. ' + x.stockMinimo}">Mín. 0</div>
+            </td>
+            <td>
+              <span th:if="${x.estado}" class="badge rounded-pill text-bg-success">Habilitado</span>
+              <span th:unless="${x.estado}" class="badge rounded-pill text-bg-secondary">Deshabilitado</span>
+            </td>
+            <td class="text-end">
+              <a class="btn btn-sm btn-outline-success" th:href="@{/producto/actualiza/{id}(id=${x.codigo})}">
+                <i class="bi bi-pencil-square"></i> Editar
+              </a>
+              <a class="btn btn-sm btn-outline-danger" th:href="@{/producto/eliminar/{id}(id=${x.codigo})}"
+                title="Deshabilitar">
+                <i class="bi bi-slash-circle"></i>
+              </a>
+            </td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(listaproducto)}">
+            <td colspan="7" class="text-center text-muted py-4">No hay registros para mostrar.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-card-foot">
+      <div th:replace="~{fragments/paginacion :: paginacion(${paginaactual}, ${totalpaginas}, ${totalregistros}, '/producto/listar')}"></div>
+    </div>
+  </section>
+</main>
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

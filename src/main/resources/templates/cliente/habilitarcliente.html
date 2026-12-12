@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Habilitar Clientes')}"></head>
+<body class="app-body">
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="container app-main">
+  <div class="page-head">
+    <div>
+      <h1 class="page-title">Habilitar / deshabilitar clientes</h1>
+    </div>
+    <div class="page-actions">
+      <a th:href="@{/cliente/listar}" class="btn btn-outline-dark"><i class="bi bi-arrow-left"></i> Regresar</a>
+    </div>
+  </div>
+
+  <section class="table-card">
+    <div class="table-card-head">
+      <div>
+        <h2 class="card-title-sm">Estado de clientes</h2>
+        <p class="card-sub-sm">Total de registros: <strong th:text="${totalregistros}">0</strong></p>
+      </div>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th scope="col" style="width:90px">Código</th>
+            <th scope="col">Cliente</th>
+            <th scope="col" style="width:160px">Estado</th>
+            <th scope="col" class="text-end" style="width:260px">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="x : ${listacliente}">
+            <td class="text-muted" th:text="${x.codigo}">1</td>
+            <td>
+              <div class="fw-semibold" th:text="${x.nombre}">Nombre</div>
+              <div class="small text-muted" th:text="${x.tipodocumento?.nombre + ' ' + x.documento + ' · ' + x.distrito?.nombre}">Detalle</div>
+            </td>
+            <td>
+              <span th:if="${x.estado}" class="badge rounded-pill text-bg-success">Habilitado</span>
+              <span th:unless="${x.estado}" class="badge rounded-pill text-bg-secondary">Deshabilitado</span>
+            </td>
+            <td class="text-end">
+              <a th:if="${x.estado}" class="btn btn-sm btn-outline-danger"
+                th:href="@{/cliente/deshabilitar/{id}(id=${x.codigo})}">
+                <i class="bi bi-slash-circle"></i> Deshabilitar
+              </a>
+              <a th:unless="${x.estado}" class="btn btn-sm btn-outline-success"
+                th:href="@{/cliente/habilitar/{id}(id=${x.codigo})}">
+                <i class="bi bi-check2-circle"></i> Habilitar
+              </a>
+            </td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(listacliente)}">
+            <td colspan="4" class="text-center text-muted py-4">No hay registros para mostrar.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-card-foot">
+      <p class="pagination-info mb-0"><i class="bi bi-toggle2-on"></i> Cambia el estado con un clic.</p>
+      <div th:replace="~{fragments/paginacion :: paginacion(${paginaactual}, ${totalpaginas}, ${totalregistros}, '/cliente/habilita')}"></div>
+    </div>
+  </section>
+</main>
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

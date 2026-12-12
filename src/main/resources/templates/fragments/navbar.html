@@ -1,0 +1,88 @@
+<nav th:fragment="navbar" class="navbar navbar-expand-xl navbar-dark app-navbar sticky-top"
+  xmlns:th="http://www.thymeleaf.org">
+  <div class="container-fluid app-navbar-inner">
+    <a class="navbar-brand app-brand" th:href="@{/menuprincipal}">
+      <span class="brand-mark"><i class="bi bi-cup-straw"></i></span>
+      <span class="brand-text">
+        <strong>UFT</strong>
+        <small>Un Finde Tranqui</small>
+      </span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarUft"
+      aria-controls="navbarUft" aria-expanded="false" aria-label="Abrir menú">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarUft">
+      <ul class="navbar-nav me-auto mb-2 mb-xl-0">
+        <li class="nav-item">
+          <a class="nav-link" th:href="@{/menuprincipal}"><i class="bi bi-house-door"></i> Inicio</a>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-sliders"></i> Mantenimiento simple
+          </a>
+          <ul class="dropdown-menu app-dropdown">
+            <li><a class="dropdown-item" th:href="@{/categoria/listar}"><i class="bi bi-tags"></i> Categorías</a></li>
+            <li><a class="dropdown-item" th:href="@{/marca/listar}"><i class="bi bi-award"></i> Marcas</a></li>
+            <li><a class="dropdown-item" th:href="@{/distrito/listar}"><i class="bi bi-geo-alt"></i> Distritos</a></li>
+            <li><a class="dropdown-item" th:href="@{/tipodocumento/listar}"><i class="bi bi-card-text"></i> Tipos de documento</a></li>
+            <li><a class="dropdown-item" th:href="@{/rol/listar}"><i class="bi bi-person-badge"></i> Roles</a></li>
+            <li><a class="dropdown-item" th:href="@{/canalventa/listar}"><i class="bi bi-chat-dots"></i> Canales de venta</a></li>
+            <li><a class="dropdown-item" th:href="@{/formapago/listar}"><i class="bi bi-credit-card"></i> Formas de pago</a></li>
+            <li><a class="dropdown-item" th:href="@{/tipocomprobante/listar}"><i class="bi bi-receipt"></i> Tipos de comprobante</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-sliders"></i> Mantenimiento cruzado
+          </a>
+          <ul class="dropdown-menu app-dropdown">
+            <li><a class="dropdown-item" th:href="@{/producto/listar}"><i class="bi bi-box-seam"></i> Productos</a></li>
+            <li><a class="dropdown-item" th:href="@{/proveedor/listar}"><i class="bi bi-truck"></i> Proveedores</a></li>
+            <li><a class="dropdown-item" th:href="@{/cliente/listar}"><i class="bi bi-people"></i> Clientes</a></li>
+            <li><a class="dropdown-item" th:href="@{/empleado/listar}"><i class="bi bi-person-vcard"></i> Empleados</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-arrow-left-right"></i> Procesos
+          </a>
+          <ul class="dropdown-menu app-dropdown">
+            <li><a class="dropdown-item" th:href="@{/compra/listar}"><i class="bi bi-bag-check"></i> Gestión de compras</a></li>
+            <li><a class="dropdown-item" th:href="@{/venta/listar}"><i class="bi bi-cash-coin"></i> Gestión de ventas</a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <div class="d-flex align-items-center gap-2">
+        <a th:href="@{/venta/registro}" class="btn btn-gold btn-sm d-none d-lg-inline-flex">
+          <i class="bi bi-plus-lg"></i> Nueva venta
+        </a>
+        <div class="dropdown">
+          <a class="nav-link dropdown-toggle account-toggle" href="#" role="button" data-bs-toggle="dropdown"
+            aria-expanded="false">
+            <span class="account-avatar">AT</span>
+            <span class="account-text d-none d-md-inline">
+              <strong>Ana Torres</strong>
+            </span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end app-dropdown account-menu">
+            <li>
+              <div class="px-3 py-2">
+                <div class="fw-semibold">Ana Torres</div>
+                <div class="small text-muted">@admin · Administrador</div>
+              </div>
+            </li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-danger" th:href="@{/logout}"><i class="bi bi-box-arrow-right"></i> Cerrar sesión</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
